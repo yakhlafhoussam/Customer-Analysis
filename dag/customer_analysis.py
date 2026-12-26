@@ -9,12 +9,10 @@ sys.path.insert(0, str(ROOT))
 
 from airflow import DAG
 from airflow.providers.standard.operators.python import PythonOperator
-from importlib import import_module
-
-preprocess_customers = import_module("src.01_preprocessing").preprocess_customers
-segment_customers = import_module("src.02_segmentation").segment_customers
-train_churn_models = import_module("src.03_modeling").train_churn_models
-optimize_churn_models = import_module("src.04_optimisation").optimize_churn_models
+from src._01_preprocessing import preprocess_customers
+from src._02_segmentation import segment_customers
+from src._03_modeling import train_churn_models
+from src._04_optimisation import optimize_churn_models
 
 
 def run_customer_analysis():

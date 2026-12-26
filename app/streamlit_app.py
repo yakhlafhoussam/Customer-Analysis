@@ -7,11 +7,7 @@ sys.path.insert(0, str(ROOT))
 
 import pandas as pd
 import streamlit as st
-from importlib import import_module
-
-preparation = import_module("src.01_preprocessing")
-PROJECT_ROOT = preparation.ROOT
-CLEAN_DATA = preparation.CLEAN_DATA
+from src._01_preprocessing import ROOT as PROJECT_ROOT, CLEAN_DATA
 
 CLUSTERED_DATA = PROJECT_ROOT / "data/processed/clustered_data.csv"
 RUN_OUTPUT = PROJECT_ROOT / "outputs/runs"

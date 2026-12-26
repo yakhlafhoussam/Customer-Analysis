@@ -1,5 +1,5 @@
 """Code from notebook 02, in cell order."""
-from importlib import import_module
+from src import _01_preprocessing as preprocessing
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
@@ -136,8 +136,8 @@ def preview_clustered_data():
 
 def setup_segmentation():
     global X_scaled, df_clean
-    X_scaled = import_module('src.01_preprocessing').X_scaled
-    df_clean = import_module('src.01_preprocessing').df_clean
+    X_scaled = preprocessing.X_scaled
+    df_clean = preprocessing.df_clean
 
 def segment_customers():
     """Run this notebook stage in the shared session."""

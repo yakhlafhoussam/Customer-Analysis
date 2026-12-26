@@ -18,10 +18,10 @@ Customer preparation, segmentation and churn modeling, organized into four stage
 
 ## Pipeline
 
-1. `src/01_preprocessing.py · preprocess_customers` explores and cleans the data, creates features and displays plots.
-2. `src/02_segmentation.py · segment_customers` compares clustering methods, assigns three K-Means segments and displays profiles and plots.
-3. `src/03_modeling.py · train_churn_models` compares five classifiers with and without the cluster feature.
-4. `src/04_optimisation.py · optimize_churn_models` tunes Random Forest, SVM and Logistic Regression on the baseline features.
+1. `src/_01_preprocessing.py · preprocess_customers` explores and cleans the data, creates features and displays plots.
+2. `src/_02_segmentation.py · segment_customers` compares clustering methods, assigns three K-Means segments and displays profiles and plots.
+3. `src/_03_modeling.py · train_churn_models` compares five classifiers with and without the cluster feature.
+4. `src/_04_optimisation.py · optimize_churn_models` tunes Random Forest, SVM and Logistic Regression on the baseline features.
 
 Each file in `src/` corresponds to one notebook. Each code cell has a descriptive function name, such as `load_data`. The last function in each module calls its cell functions in order.
 

@@ -1,5 +1,5 @@
 """Code from notebook 03, in cell order."""
-from importlib import import_module
+from src import _01_preprocessing as preprocessing
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
@@ -295,7 +295,7 @@ def plot_cluster_confusion_matrices():
 
 def setup_modeling():
     global df_clean
-    df_clean = import_module('src.01_preprocessing').df_clean
+    df_clean = preprocessing.df_clean
 
 def train_churn_models():
     """Run this notebook stage in the shared session."""

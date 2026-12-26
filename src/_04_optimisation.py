@@ -1,5 +1,5 @@
 """Code from notebook 04, in cell order."""
-from importlib import import_module
+from src import _03_modeling as modeling
 import pandas as pd
 from sklearn.pipeline import Pipeline
 from sklearn.linear_model import LogisticRegression
@@ -107,17 +107,17 @@ def show_optimized_results():
 
 def setup_optimisation():
     global X2_test, X2_train, X_test, X_train, preprocessor, results_df, svm_pipeline, y2_test, y2_train, y_test, y_train
-    X2_test = import_module('src.03_modeling').X2_test
-    X2_train = import_module('src.03_modeling').X2_train
-    X_test = import_module('src.03_modeling').X_test
-    X_train = import_module('src.03_modeling').X_train
-    preprocessor = import_module('src.03_modeling').preprocessor
-    results_df = import_module('src.03_modeling').results_df
-    svm_pipeline = import_module('src.03_modeling').svm_pipeline
-    y2_test = import_module('src.03_modeling').y2_test
-    y2_train = import_module('src.03_modeling').y2_train
-    y_test = import_module('src.03_modeling').y_test
-    y_train = import_module('src.03_modeling').y_train
+    X2_test = modeling.X2_test
+    X2_train = modeling.X2_train
+    X_test = modeling.X_test
+    X_train = modeling.X_train
+    preprocessor = modeling.preprocessor
+    results_df = modeling.results_df
+    svm_pipeline = modeling.svm_pipeline
+    y2_test = modeling.y2_test
+    y2_train = modeling.y2_train
+    y_test = modeling.y_test
+    y_train = modeling.y_train
 
 def optimize_churn_models():
     """Run this notebook stage in the shared session."""
