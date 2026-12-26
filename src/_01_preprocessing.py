@@ -78,18 +78,40 @@ def inspect_missing_charges():
 def fill_missing_charges():
     df_clean['TotalCharges'] = df_clean['TotalCharges'].fillna(0)
 
+SERVICES = ["PhoneService", "InternetService", "OnlineSecurity", "OnlineBackup",
+            "DeviceProtection", "TechSupport", "StreamingTV", "StreamingMovies"]
+TENURE_BINS = [-1, 12, 36, 60, 72]
+TENURE_LABELS = ["Short_Term", "Mid_Term", "Long_Term", "Very_Long_Term"]
+
+
+def add_service_feature(frame):
+    frame["total_service"] = frame[SERVICES].eq("Yes").sum(axis=1)
+    return frame
+
+
+def add_tenure_feature(frame):
+    frame["client_type"] = pd.cut(frame["tenure"], bins=TENURE_BINS, labels=TENURE_LABELS)
+    return frame
+
+
 def create_service_feature():
     global services
-    services = ['PhoneService', 'InternetService', 'OnlineSecurity', 'OnlineBackup', 'DeviceProtection', 'TechSupport', 'StreamingTV', 'StreamingMovies']
-    df_clean['total_service'] = (df_clean[services] == 'Yes').sum(axis=1)
+    services = SERVICES
+    add_service_feature(df_clean)
     return save_table(df_clean.head(10), OUTPUT_DIR, "create_service_feature")
+
 
 def create_tenure_feature():
     global bins, labels
-    bins = [-1, 12, 36, 60, 72]
-    labels = ['Short_Term', 'Mid_Term', 'Long_Term', 'Very_Long_Term']
-    df_clean['client_type'] = pd.cut(df_clean['tenure'], bins=bins, labels=labels)
+    bins, labels = TENURE_BINS, TENURE_LABELS
+    add_tenure_feature(df_clean)
     return save_table(df_clean.head(10), OUTPUT_DIR, "create_tenure_feature")
+
+
+def prepare_prediction_features(frame):
+    """Apply the same feature calculations used during training."""
+    return add_tenure_feature(add_service_feature(frame.copy()))
+
 
 def plot_charge_boxplots():
     global col, columns

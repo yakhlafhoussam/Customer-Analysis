@@ -58,7 +58,7 @@ For local Airflow, set `AIRFLOW_HOME` to a writable directory and `AIRFLOW__CORE
 HOST_UID="$(id -u)" docker compose up --build
 ```
 
-The dashboard is available on port 8501 and Airflow on port 8080. Airflow standalone prints its login information in the container logs. Compose mounts the local data, outputs and model directories so generated artifacts persist. The dashboard mounts data and outputs read-only. The container user needs write access to those directories for pipeline runs.
+The dashboard is available on port 8501 and Airflow on port 8080. Use **Predict churn** in the dashboard after the optimisation stage has saved `model/best_model.joblib`. The form applies the training feature calculations and displays the prediction and churn probability. Airflow standalone prints its login information in the container logs. Compose mounts the local data, outputs and model directories so generated artifacts persist. The dashboard mounts data and outputs read-only. The container user needs write access to those directories for pipeline runs.
 
 ## Data handling
 

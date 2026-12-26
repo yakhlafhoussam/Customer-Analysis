@@ -8,6 +8,7 @@ services:
     volumes:
       - ./data:/opt/customer-analysis/data:ro
       - ./outputs:/opt/customer-analysis/outputs:ro
+      - ./model:/opt/customer-analysis/model:ro
     restart: unless-stopped
   airflow:
     build:
