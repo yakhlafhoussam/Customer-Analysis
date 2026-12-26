@@ -1,8 +1,8 @@
-"""Airflow DAG for the four customer analysis stages."""
+"""Run the four notebook stages in one Python session."""
 import os
 import sys
-from pathlib import Path
 from datetime import datetime
+from pathlib import Path
 
 ROOT = Path(os.environ.get("CUSTOMER_ANALYSIS_ROOT", Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(ROOT))
@@ -14,16 +14,20 @@ from src.segmentation import segment_customers
 from src.modeling import train_churn_models
 from src.tuning import optimize_churn_models
 
+
+def run_customer_analysis():
+    preprocess_customers()
+    segment_customers()
+    train_churn_models()
+    optimize_churn_models()
+
+
 with DAG(
     dag_id="customer_analysis",
     start_date=datetime(2025, 1, 1),
     schedule=None,
     catchup=False,
     max_active_runs=1,
-    description="Prepare, segment, compare and tune customer churn models",
+    description="Run the four customer analysis notebooks in order",
 ) as dag:
-    prepare = PythonOperator(task_id="preprocess_customers", python_callable=preprocess_customers)
-    segment = PythonOperator(task_id="segment_customers", python_callable=segment_customers)
-    train = PythonOperator(task_id="train_churn_models", python_callable=train_churn_models)
-    tune = PythonOperator(task_id="optimize_churn_models", python_callable=optimize_churn_models)
-    prepare >> segment >> train >> tune
+    analysis = PythonOperator(task_id="run_customer_analysis", python_callable=run_customer_analysis)

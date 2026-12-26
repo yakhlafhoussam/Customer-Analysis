@@ -23,7 +23,9 @@ Customer preparation, segmentation and churn modeling, organized into four stage
 3. `src.modeling.train_churn_models` compares five classifiers with and without the cluster feature and saves baseline pipelines.
 4. `src.tuning.optimize_churn_models` tunes Random Forest, SVM and Logistic Regression on the baseline features.
 
-Each stage has helper functions and a final stage function used by the DAG. `src/notebook_cells.py` also preserves each original code cell as a callable function, with stage wrappers and shared module state. It is a reference to the historical workflow. The DAG uses the refactored modules, which save artifacts and avoid the notebook's shared state.
+Each file in `src/` corresponds to one notebook. Each code cell has a function named after its original cell number. The last function in each module calls its cell functions in order.
+
+The stages share notebook variables through a common session. The DAG calls all four stages in one task so those variables remain available. Start with preparation and follow the notebook order when calling stages directly.
 
 The notebooks preserve the historical cell order, code and outputs. They depend on variables and imports from earlier stages. The CSV paths were updated for the new layout. Historical notebook results were extracted without rerunning cells. The manifest in `outputs/notebook/manifest.json` maps original zero-based cell numbers to the saved files. Large search logs are retained as text.
 

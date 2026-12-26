@@ -7,7 +7,10 @@ sys.path.insert(0, str(ROOT))
 
 import pandas as pd
 import streamlit as st
-from src.config import CLEAN_DATA, CLUSTERED_DATA, RUN_OUTPUT, ROOT as PROJECT_ROOT
+from src.preprocessing import ROOT as PROJECT_ROOT, CLEAN_DATA
+
+CLUSTERED_DATA = PROJECT_ROOT / "data/processed/clustered_data.csv"
+RUN_OUTPUT = PROJECT_ROOT / "outputs/runs"
 
 st.set_page_config(page_title="Customer Analysis", layout="wide")
 st.title("Customer Analysis")
