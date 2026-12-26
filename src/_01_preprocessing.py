@@ -28,7 +28,7 @@ def save_plot(directory, name):
 
 
 
-STATE_DIR = ROOT / "outputs" / "runs" / "state"
+STATE_DIR = ROOT / "outputs" / "state"
 
 
 def save_stage_state(stage, values):

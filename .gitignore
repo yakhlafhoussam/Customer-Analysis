@@ -3,8 +3,7 @@ __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
 .env
-outputs/runs/*
-!outputs/runs/.gitkeep
+outputs/state/
 data/processed/clustered_data.csv
 model/*
 !model/.gitkeep

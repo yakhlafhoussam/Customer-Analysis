@@ -14,7 +14,7 @@ CLUSTERED_DATA = PROJECT_ROOT / "data/processed/clustered_data.csv"
 
 st.set_page_config(page_title="Customer Analysis", layout="wide")
 st.title("Customer Analysis")
-section = st.sidebar.radio("View", ["Customer data", "Segmentation", "Model comparison", "Predict churn", "Notebook plots"])
+section = st.sidebar.radio("View", ["Customer data", "Segmentation", "Model comparison", "Predict churn", "Plots"])
 
 if section == "Customer data":
     if CLEAN_DATA.exists():
@@ -43,10 +43,6 @@ elif section == "Model comparison":
             st.dataframe(pd.read_csv(path), use_container_width=True)
         else:
             st.info("No pipeline output saved for this view.")
-    saved = PROJECT_ROOT / "outputs/notebook/cell_130_optimized_model_scores_00.md"
-    if saved.exists():
-        st.subheader("Saved notebook tuning results")
-        st.code(saved.read_text())
 elif section == "Predict churn":
     st.subheader("Predict customer churn")
     model_path = PROJECT_ROOT / "model" / "best_model.joblib"
@@ -123,9 +119,14 @@ elif section == "Predict churn":
             except Exception as exc:
                 st.error(f"Could not make a prediction: {exc}")
 else:
-    plots = sorted((PROJECT_ROOT / "outputs/notebook").glob("*.png"))
+    plots = sorted(
+        path
+        for folder in (PROJECT_ROOT / "outputs").glob("[0-9][0-9]_*")
+        if folder.is_dir()
+        for path in folder.glob("*.png")
+    )
     if plots:
-        selected = st.selectbox("Saved plot", plots, format_func=lambda p: p.stem)
+        selected = st.selectbox("Saved plot", plots, format_func=lambda p: f"{p.parent.name} / {p.stem}")
         st.image(str(selected))
     else:
-        st.info("No saved notebook plots.")
+        st.info("No pipeline plots saved yet.")

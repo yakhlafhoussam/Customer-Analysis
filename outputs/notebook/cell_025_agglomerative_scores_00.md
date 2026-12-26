@@ -1,3 +1,0 @@
-Silhouette Score: 0.25253300250928723
-Davies-Bouldin: 1.3652844677571065
-Calinski-Harabasz: 2709.776955945947

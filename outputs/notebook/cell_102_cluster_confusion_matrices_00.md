@@ -1,1 +1,0 @@
-<Figure size 1400x900 with 10 Axes>

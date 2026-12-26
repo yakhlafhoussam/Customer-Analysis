@@ -1,1 +1,0 @@
-<Figure size 800x500 with 1 Axes>
