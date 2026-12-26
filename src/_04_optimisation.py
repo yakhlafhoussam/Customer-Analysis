@@ -1,13 +1,16 @@
 """Code from notebook 04, in cell order."""
+from src._01_preprocessing import ROOT, save_table
 from src import _03_modeling as modeling
 import joblib
-from src._01_preprocessing import ROOT
 import pandas as pd
 from sklearn.pipeline import Pipeline
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import precision_score, recall_score, f1_score, roc_auc_score, make_scorer
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import StratifiedKFold, GridSearchCV
+
+OUTPUT_DIR = ROOT / "outputs" / "04_optimisation"
+
 
 def initialize_tuning_results():
     global results_df_optimize
@@ -48,6 +51,7 @@ def predict_optimized_forest():
 
 def score_optimized_forest():
     results_df_optimize.loc[len(results_df_optimize)] = ['Random Forest', precision_score(y_test, y_pred_rf_opt, pos_label='Yes') * 100, recall_score(y_test, y_pred_rf_opt, pos_label='Yes') * 100, f1_score(y_test, y_pred_rf_opt, pos_label='Yes') * 100, roc_auc_score((y_test == 'Yes').astype(int), y_proba_rf_opt) * 100]
+    save_table(results_df_optimize, OUTPUT_DIR, "score_optimized_forest")
 
 def configure_svm_grid():
     global param_grid_svm
@@ -72,6 +76,7 @@ def predict_optimized_svm():
 
 def score_optimized_svm():
     results_df_optimize.loc[len(results_df_optimize)] = ['SVM', precision_score(y2_test, y_pred_svm_opt, pos_label='Yes') * 100, recall_score(y2_test, y_pred_svm_opt, pos_label='Yes') * 100, f1_score(y2_test, y_pred_svm_opt, pos_label='Yes') * 100, roc_auc_score((y2_test == 'Yes').astype(int), y_proba_svm_opt) * 100]
+    save_table(results_df_optimize, OUTPUT_DIR, "score_optimized_svm")
 
 def build_logistic_search_pipeline():
     global logreg_pipeline
@@ -100,12 +105,13 @@ def predict_optimized_logistic():
 
 def score_optimized_logistic():
     results_df_optimize.loc[len(results_df_optimize)] = ['Logistic Regression', precision_score(y_test, y_pred_logreg_opt, pos_label='Yes') * 100, recall_score(y_test, y_pred_logreg_opt, pos_label='Yes') * 100, f1_score(y_test, y_pred_logreg_opt, pos_label='Yes') * 100, roc_auc_score((y_test == 'Yes').astype(int), y_proba_logreg_opt) * 100]
+    save_table(results_df_optimize, OUTPUT_DIR, "score_optimized_logistic")
 
 def show_baseline_results():
-    return results_df
+    return save_table(results_df, OUTPUT_DIR, "show_baseline_results")
 
 def show_optimized_results():
-    return results_df_optimize
+    return save_table(results_df_optimize, OUTPUT_DIR, "show_optimized_results")
 
 def save_best_model():
     best_row = results_df_optimize.loc[results_df_optimize["F1-score"].idxmax()]

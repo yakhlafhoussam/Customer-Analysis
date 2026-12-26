@@ -1,4 +1,5 @@
 """Code from notebook 02, in cell order."""
+from src._01_preprocessing import ROOT, save_table, save_plot
 from src import _01_preprocessing as preprocessing
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -7,10 +8,13 @@ from sklearn.cluster import KMeans, AgglomerativeClustering, DBSCAN
 from sklearn.metrics import silhouette_score, davies_bouldin_score, calinski_harabasz_score
 from sklearn.decomposition import PCA
 
+OUTPUT_DIR = ROOT / "outputs" / "02_segmentation"
+
+
 def remove_clustering_targets():
     global X_scaled
     X_scaled = X_scaled.drop(columns=['customerID', 'Churn'])
-    return X_scaled.head()
+    return save_table(X_scaled.head(), OUTPUT_DIR, "remove_clustering_targets")
 
 def compare_kmeans():
     global K_range, inertias, k, kmeans, kmeans_labels, score, silhouette_scores
@@ -31,6 +35,7 @@ def plot_elbow():
     plt.xlabel('Nombre de clusters (K)')
     plt.ylabel('Inertia')
     plt.title('Méthode Elbow')
+    save_plot(OUTPUT_DIR, "plot_elbow")
     return plt.show()
 
 def plot_silhouette():
@@ -39,12 +44,13 @@ def plot_silhouette():
     plt.xlabel('Nombre de clusters (K)')
     plt.ylabel('Silhouette Score')
     plt.title('Silhouette Score selon le nombre de clusters')
+    save_plot(OUTPUT_DIR, "plot_silhouette")
     return plt.show()
 
 def show_kmeans_scores():
     global results
     results = pd.DataFrame({'K': list(K_range), 'Inertia': inertias, 'Silhouette Score': silhouette_scores})
-    return results
+    return save_table(results, OUTPUT_DIR, "show_kmeans_scores")
 
 def evaluate_agglomerative():
     global agglo, agglo_ch, agglo_db, agglo_labels, agglo_silhouette
@@ -84,7 +90,7 @@ def compare_dbscan():
                 calinski = None
             results.append({'eps': eps, 'min_samples': min_samples, 'clusters': n_clusters, 'noise': n_noise, 'silhouette': silhouette, 'davies_bouldin': davies, 'calinski_harabasz': calinski})
     dbscan_results = pd.DataFrame(results)
-    return dbscan_results.sort_values(by='silhouette', ascending=False).head(10)
+    return save_table(dbscan_results.sort_values(by='silhouette', ascending=False).head(10), OUTPUT_DIR, "compare_dbscan")
 
 def fit_kmeans():
     global kmeans, kmeans_labels
@@ -93,22 +99,22 @@ def fit_kmeans():
 
 def assign_clusters():
     df_clean['Cluster'] = kmeans_labels
-    return df_clean['Cluster'].value_counts().sort_index()
+    return save_table(df_clean['Cluster'].value_counts().sort_index(), OUTPUT_DIR, "assign_clusters")
 
 def profile_cluster_means():
     global cluster_profile
     cluster_profile = df_clean.groupby('Cluster')[['tenure', 'MonthlyCharges', 'TotalCharges']].mean()
-    return cluster_profile
+    return save_table(cluster_profile, OUTPUT_DIR, "profile_cluster_means")
 
 def profile_cluster_contracts():
     global ct
     ct = pd.crosstab(df_clean['Cluster'], df_clean['Contract'], normalize='index') * 100
-    return ct
+    return save_table(ct, OUTPUT_DIR, "profile_cluster_contracts")
 
 def profile_cluster_internet():
     global service
     service = pd.crosstab(df_clean['Cluster'], df_clean['InternetService'], normalize='index') * 100
-    return service
+    return save_table(service, OUTPUT_DIR, "profile_cluster_internet")
 
 def plot_cluster_pca():
     global X_pca, pca
@@ -119,20 +125,21 @@ def plot_cluster_pca():
     plt.xlabel('PC1')
     plt.ylabel('PC2')
     plt.title('K-Means Clusters - PCA')
+    save_plot(OUTPUT_DIR, "plot_cluster_pca")
     return plt.show()
 
 def count_clusters():
     global cluster_counts
     cluster_counts = df_clean['Cluster'].value_counts().sort_index()
-    return cluster_counts
+    return save_table(cluster_counts, OUTPUT_DIR, "count_clusters")
 
 def calculate_cluster_percentages():
     global cluster_percentage
     cluster_percentage = df_clean['Cluster'].value_counts(normalize=True).sort_index().mul(100).round(2)
-    return cluster_percentage
+    return save_table(cluster_percentage, OUTPUT_DIR, "calculate_cluster_percentages")
 
 def preview_clustered_data():
-    return df_clean.head(10)
+    return save_table(df_clean.head(10), OUTPUT_DIR, "preview_clustered_data")
 
 def setup_segmentation():
     global X_scaled, df_clean

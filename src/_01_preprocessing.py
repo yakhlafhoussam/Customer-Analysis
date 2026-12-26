@@ -10,6 +10,22 @@ RAW_DATA = ROOT / 'data/raw/data.csv'
 CLEAN_DATA = ROOT / 'data/processed/clean_data.csv'
 DATA_PATH = str(RAW_DATA)
 
+OUTPUT_DIR = ROOT / "outputs" / "01_preprocessing"
+
+
+def save_table(value, directory, name):
+    """Save a DataFrame or Series and return it for notebook display."""
+    if isinstance(value, (pd.DataFrame, pd.Series)):
+        directory.mkdir(parents=True, exist_ok=True)
+        value.to_csv(directory / f"{name}.csv", index=True)
+    return value
+
+
+def save_plot(directory, name):
+    directory.mkdir(parents=True, exist_ok=True)
+    plt.gcf().savefig(directory / f"{name}.png", dpi=150, bbox_inches="tight")
+
+
 def load_data():
     global DATA_PATH, df_raw
     df_raw = pd.read_csv(DATA_PATH)
@@ -17,20 +33,20 @@ def load_data():
 
 def show_column_types():
     print('===== TYPES DES COLONNES =====')
-    return print(df_raw.dtypes)
+    return print(save_table(df_raw.dtypes, OUTPUT_DIR, "column_types"))
 
 def list_columns():
     return df_raw.columns.tolist()
 
 def describe_data():
-    return df_raw.describe()
+    return save_table(df_raw.describe(), OUTPUT_DIR, "describe_data")
 
 def show_category_frequencies():
     global col
     print('===== FREQUENCES =====')
     for col in ['gender', 'Partner', 'Dependents', 'PhoneService', 'MultipleLines', 'InternetService', 'OnlineSecurity', 'OnlineBackup', 'DeviceProtection', 'TechSupport', 'StreamingTV', 'StreamingMovies', 'Contract', 'PaperlessBilling', 'PaymentMethod', 'Churn']:
         print(f'\n--- {col} ---')
-        print(df_raw[col].value_counts())
+        print(save_table(df_raw[col].value_counts(), OUTPUT_DIR, f"frequency_{col}"))
 
 def convert_total_charges():
     df_raw['TotalCharges'] = pd.to_numeric(df_raw['TotalCharges'], errors='coerce')
@@ -38,12 +54,12 @@ def convert_total_charges():
 
 def show_missing_values():
     print('\n===== VALEURS MANQUANTES =====')
-    return print(df_raw.isnull().sum())
+    return print(save_table(df_raw.isnull().sum(), OUTPUT_DIR, "missing_values"))
 
 def inspect_missing_charges():
     global df_clean
     df_clean = df_raw.copy()
-    return df_clean[df_clean['TotalCharges'].isna()].head(10)
+    return save_table(df_clean[df_clean['TotalCharges'].isna()].head(10), OUTPUT_DIR, "inspect_missing_charges")
 
 def fill_missing_charges():
     df_clean['TotalCharges'] = df_clean['TotalCharges'].fillna(0)
@@ -52,14 +68,14 @@ def create_service_feature():
     global services
     services = ['PhoneService', 'InternetService', 'OnlineSecurity', 'OnlineBackup', 'DeviceProtection', 'TechSupport', 'StreamingTV', 'StreamingMovies']
     df_clean['total_service'] = (df_clean[services] == 'Yes').sum(axis=1)
-    return df_clean.head(10)
+    return save_table(df_clean.head(10), OUTPUT_DIR, "create_service_feature")
 
 def create_tenure_feature():
     global bins, labels
     bins = [-1, 12, 36, 60, 72]
     labels = ['Short_Term', 'Mid_Term', 'Long_Term', 'Very_Long_Term']
     df_clean['client_type'] = pd.cut(df_clean['tenure'], bins=bins, labels=labels)
-    return df_clean.head(10)
+    return save_table(df_clean.head(10), OUTPUT_DIR, "create_tenure_feature")
 
 def plot_charge_boxplots():
     global col, columns
@@ -69,10 +85,12 @@ def plot_charge_boxplots():
         plt.boxplot(df_clean[col], vert=False)
         plt.xlabel(col)
         plt.title(f'Boxplot de {col}')
+        save_plot(OUTPUT_DIR, f'boxplot_{col}')
         plt.show()
 
 def save_clean_data_and_encode_binary():
     global X, binary_cols, col
+    save_table(df_clean, OUTPUT_DIR, "cleaned_data")
     df_clean.to_csv(str(CLEAN_DATA), index=False)
     X = df_clean.copy()
     binary_cols = ['gender', 'Partner', 'Dependents', 'PhoneService', 'PaperlessBilling', 'Churn']
@@ -93,7 +111,7 @@ def scale_features():
     num_scale = ['tenure', 'MonthlyCharges', 'TotalCharges']
     scaler = StandardScaler()
     X_scaled[num_scale] = scaler.fit_transform(X_scaled[num_scale])
-    return X_scaled.head(10)
+    return save_table(X_scaled.head(10), OUTPUT_DIR, "scale_features")
 
 def preprocess_customers():
     """Run this notebook stage in the shared session."""

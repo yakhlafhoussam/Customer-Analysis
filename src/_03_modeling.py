@@ -1,4 +1,5 @@
 """Code from notebook 03, in cell order."""
+from src._01_preprocessing import ROOT, save_table, save_plot
 from src import _01_preprocessing as preprocessing
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -15,14 +16,17 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.svm import SVC
 from xgboost import XGBClassifier
 
+OUTPUT_DIR = ROOT / "outputs" / "03_modeling"
+
+
 def prepare_baseline_features():
     global X, y
     X = df_clean.drop(columns=['customerID', 'Churn', 'Cluster'])
     y = df_clean['Churn']
 
 def show_churn_distribution():
-    print(y.value_counts())
-    return print(y.value_counts(normalize=True).mul(100).round(2))
+    print(save_table(y.value_counts(), OUTPUT_DIR, "churn_counts"))
+    return print(save_table(y.value_counts(normalize=True).mul(100).round(2), OUTPUT_DIR, "churn_percentage"))
 
 def split_baseline_data():
     global X_test, X_train, y_test, y_train
@@ -52,7 +56,7 @@ def initialize_model_results():
 def define_confusion_matrix_plot():
     global plot_all_confusion_matrices
 
-    def plot_all_confusion_matrices(models):
+    def plot_all_confusion_matrices(models, name):
         fig, axes = plt.subplots(2, 3, figsize=(14, 9))
         axes = axes.flatten()
         for i, model in enumerate(models):
@@ -63,6 +67,7 @@ def define_confusion_matrix_plot():
             axes[i].set_title(f"Confusion Matrix - {model['name']}")
         fig.delaxes(axes[5])
         plt.tight_layout()
+        save_plot(OUTPUT_DIR, name)
         plt.show()
 
 def build_logistic_pipeline():
@@ -80,6 +85,7 @@ def predict_logistic():
 
 def score_logistic():
     results_df.loc[len(results_df)] = ['Logistic Regression', precision_score(y_test, y_pred, pos_label='Yes') * 100, recall_score(y_test, y_pred, pos_label='Yes') * 100, f1_score(y_test, y_pred, pos_label='Yes') * 100, roc_auc_score((y_test == 'Yes').astype(int), y_proba) * 100]
+    save_table(results_df, OUTPUT_DIR, "score_logistic")
 
 def record_logistic_predictions():
     return models.append({'name': 'Logistic Regression', 'y_true': y_test, 'y_pred': y_pred})
@@ -96,6 +102,7 @@ def fit_tree_model():
 
 def score_tree():
     results_df.loc[len(results_df)] = ['Decision Tree', precision_score(y_test, y_pred_dt, pos_label='Yes') * 100, recall_score(y_test, y_pred_dt, pos_label='Yes') * 100, f1_score(y_test, y_pred_dt, pos_label='Yes') * 100, roc_auc_score((y_test == 'Yes').astype(int), y_proba_dt) * 100]
+    save_table(results_df, OUTPUT_DIR, "score_tree")
 
 def record_tree_predictions():
     return models.append({'name': 'Decision Tree', 'y_true': y_test, 'y_pred': y_pred_dt})
@@ -112,6 +119,7 @@ def fit_forest_model():
 
 def score_forest():
     results_df.loc[len(results_df)] = ['Random Forest', precision_score(y_test, y_pred_rf, pos_label='Yes') * 100, recall_score(y_test, y_pred_rf, pos_label='Yes') * 100, f1_score(y_test, y_pred_rf, pos_label='Yes') * 100, roc_auc_score((y_test == 'Yes').astype(int), y_proba_rf) * 100]
+    save_table(results_df, OUTPUT_DIR, "score_forest")
 
 def record_forest_predictions():
     return models.append({'name': 'Random Forest', 'y_true': y_test, 'y_pred': y_pred_rf})
@@ -128,6 +136,7 @@ def fit_svm_model():
 
 def score_svm():
     results_df.loc[len(results_df)] = ['SVM', precision_score(y_test, y_pred_svm, pos_label='Yes') * 100, recall_score(y_test, y_pred_svm, pos_label='Yes') * 100, f1_score(y_test, y_pred_svm, pos_label='Yes') * 100, roc_auc_score((y_test == 'Yes').astype(int), y_proba_svm) * 100]
+    save_table(results_df, OUTPUT_DIR, "score_svm")
 
 def record_svm_predictions():
     return models.append({'name': 'SVM', 'y_true': y_test, 'y_pred': y_pred_svm})
@@ -149,6 +158,7 @@ def fit_xgboost_model():
 
 def score_xgboost():
     results_df.loc[len(results_df)] = ['XGBoost', precision_score(y_test_xgb, y_pred_xgb, pos_label=1) * 100, recall_score(y_test_xgb, y_pred_xgb, pos_label=1) * 100, f1_score(y_test_xgb, y_pred_xgb, pos_label=1) * 100, roc_auc_score(y_test_xgb, y_proba_xgb) * 100]
+    save_table(results_df, OUTPUT_DIR, "score_xgboost")
 
 def record_xgboost_predictions():
     global y_pred_xgb_labels, y_test_xgb_labels
@@ -157,10 +167,10 @@ def record_xgboost_predictions():
     return models.append({'name': 'XGBoost', 'y_true': y_test_xgb_labels, 'y_pred': y_pred_xgb_labels})
 
 def show_baseline_scores():
-    return results_df
+    return save_table(results_df, OUTPUT_DIR, "show_baseline_scores")
 
 def plot_baseline_confusion_matrices():
-    return plot_all_confusion_matrices(models)
+    return plot_all_confusion_matrices(models, "baseline_confusion_matrices")
 
 def prepare_cluster_features():
     global X2, y2
@@ -208,6 +218,7 @@ def predict_cluster_logistic():
 
 def score_cluster_logistic():
     results_df_Cluster.loc[len(results_df_Cluster)] = ['Logistic Regression', precision_score(y2_test, y2_pred, pos_label='Yes') * 100, recall_score(y2_test, y2_pred, pos_label='Yes') * 100, f1_score(y2_test, y2_pred, pos_label='Yes') * 100, roc_auc_score((y2_test == 'Yes').astype(int), y_proba) * 100]
+    save_table(results_df_Cluster, OUTPUT_DIR, "score_cluster_logistic")
 
 def record_cluster_logistic():
     return models.append({'name': 'Logistic Regression', 'y_true': y2_test, 'y_pred': y2_pred})
@@ -224,6 +235,7 @@ def fit_cluster_tree():
 
 def score_cluster_tree():
     results_df_Cluster.loc[len(results_df_Cluster)] = ['Decision Tree', precision_score(y2_test, y2_pred_dt, pos_label='Yes') * 100, recall_score(y2_test, y2_pred_dt, pos_label='Yes') * 100, f1_score(y2_test, y2_pred_dt, pos_label='Yes') * 100, roc_auc_score((y2_test == 'Yes').astype(int), y2_proba_dt) * 100]
+    save_table(results_df_Cluster, OUTPUT_DIR, "score_cluster_tree")
 
 def record_cluster_tree():
     return models.append({'name': 'Decision Tree', 'y_true': y2_test, 'y_pred': y2_pred_dt})
@@ -240,6 +252,7 @@ def fit_cluster_forest():
 
 def score_cluster_forest():
     results_df_Cluster.loc[len(results_df_Cluster)] = ['Random Forest', precision_score(y2_test, y2_pred_rf, pos_label='Yes') * 100, recall_score(y2_test, y2_pred_rf, pos_label='Yes') * 100, f1_score(y2_test, y2_pred_rf, pos_label='Yes') * 100, roc_auc_score((y2_test == 'Yes').astype(int), y2_proba_rf) * 100]
+    save_table(results_df_Cluster, OUTPUT_DIR, "score_cluster_forest")
 
 def record_cluster_forest():
     return models.append({'name': 'Random Forest', 'y_true': y2_test, 'y_pred': y2_pred_rf})
@@ -256,6 +269,7 @@ def fit_cluster_svm():
 
 def score_cluster_svm():
     results_df_Cluster.loc[len(results_df_Cluster)] = ['SVM', precision_score(y2_test, y2_pred_svm, pos_label='Yes') * 100, recall_score(y2_test, y2_pred_svm, pos_label='Yes') * 100, f1_score(y2_test, y2_pred_svm, pos_label='Yes') * 100, roc_auc_score((y2_test == 'Yes').astype(int), y2_proba_svm) * 100]
+    save_table(results_df_Cluster, OUTPUT_DIR, "score_cluster_svm")
 
 def record_cluster_svm():
     return models.append({'name': 'SVM', 'y_true': y2_test, 'y_pred': y2_pred_svm})
@@ -277,6 +291,7 @@ def fit_cluster_xgboost():
 
 def score_cluster_xgboost():
     results_df_Cluster.loc[len(results_df_Cluster)] = ['XGBoost', precision_score(y2_test_xgb, y2_pred_xgb, pos_label=1) * 100, recall_score(y2_test_xgb, y2_pred_xgb, pos_label=1) * 100, f1_score(y2_test_xgb, y2_pred_xgb, pos_label=1) * 100, roc_auc_score(y2_test_xgb, y2_proba_xgb) * 100]
+    save_table(results_df_Cluster, OUTPUT_DIR, "score_cluster_xgboost")
 
 def record_cluster_xgboost():
     global y2_pred_xgb_labels, y2_test_xgb_labels
@@ -285,13 +300,13 @@ def record_cluster_xgboost():
     return models.append({'name': 'XGBoost', 'y_true': y2_test_xgb_labels, 'y_pred': y2_pred_xgb_labels})
 
 def show_baseline_comparison():
-    return results_df
+    return save_table(results_df, OUTPUT_DIR, "show_baseline_comparison")
 
 def show_cluster_scores():
-    return results_df_Cluster
+    return save_table(results_df_Cluster, OUTPUT_DIR, "show_cluster_scores")
 
 def plot_cluster_confusion_matrices():
-    return plot_all_confusion_matrices(models)
+    return plot_all_confusion_matrices(models, "cluster_confusion_matrices")
 
 def setup_modeling():
     global df_clean

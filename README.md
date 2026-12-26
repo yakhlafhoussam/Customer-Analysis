@@ -10,7 +10,8 @@ Customer preparation, segmentation and churn modeling, organized into four stage
 | `data/raw/` | Original customer CSV |
 | `data/processed/` | Prepared and generated segmented data |
 | `outputs/notebook/` | Archived notebook outputs, with a cell-to-file manifest |
-| `outputs/runs/` | Results and plots produced by future pipeline runs |
+| `outputs/01_preprocessing/` through `outputs/04_optimisation/` | CSV tables and PNG plots saved by each stage |
+| `outputs/runs/` | Reserved for generated run outputs |
 | `dag/` | Airflow workflow |
 | `model/` | Generated model artifacts |
 | `notebooks/` | Original cells and saved outputs, split into four stages |
@@ -62,3 +63,5 @@ The dashboard is available on port 8501 and Airflow on port 8080. Airflow standa
 ## Data handling
 
 Customer CSVs and historical notebook outputs can contain customer-level information. Review repository visibility and access before sharing. Generated run outputs, model binaries and the virtual environment are ignored by Git. The existing raw and prepared CSVs and archived notebook outputs are tracked.
+
+Each stage saves displayed tables as CSV and plots as PNG in its matching output folder. Files with the same name are replaced on the next run. Generated outputs are ignored by Git.

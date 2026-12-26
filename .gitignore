@@ -9,3 +9,11 @@ data/processed/clustered_data.csv
 model/*
 !model/.gitkeep
 !model/README.md
+outputs/01_preprocessing/*
+!outputs/01_preprocessing/.gitkeep
+outputs/02_segmentation/*
+!outputs/02_segmentation/.gitkeep
+outputs/03_modeling/*
+!outputs/03_modeling/.gitkeep
+outputs/04_optimisation/*
+!outputs/04_optimisation/.gitkeep

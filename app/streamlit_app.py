@@ -10,7 +10,6 @@ import streamlit as st
 from src._01_preprocessing import ROOT as PROJECT_ROOT, CLEAN_DATA
 
 CLUSTERED_DATA = PROJECT_ROOT / "data/processed/clustered_data.csv"
-RUN_OUTPUT = PROJECT_ROOT / "outputs/runs"
 
 st.set_page_config(page_title="Customer Analysis", layout="wide")
 st.title("Customer Analysis")
@@ -29,14 +28,14 @@ elif section == "Segmentation":
         st.bar_chart(data["Cluster"].value_counts().sort_index())
     else:
         st.info("Clustered data is not available yet.")
-    plot = RUN_OUTPUT / "segmentation/kmeans_pca.png"
+    plot = PROJECT_ROOT / "outputs/02_segmentation/plot_cluster_pca.png"
     if plot.exists():
         st.image(str(plot))
 elif section == "Model comparison":
     for label, path in [
-        ("Baseline", RUN_OUTPUT / "modeling/baseline/model_scores.csv"),
-        ("With cluster", RUN_OUTPUT / "modeling/with_cluster/model_scores.csv"),
-        ("Tuned", RUN_OUTPUT / "tuning/optimized_model_scores.csv"),
+        ("Baseline", PROJECT_ROOT / "outputs/03_modeling/show_baseline_scores.csv"),
+        ("With cluster", PROJECT_ROOT / "outputs/03_modeling/show_cluster_scores.csv"),
+        ("Tuned", PROJECT_ROOT / "outputs/04_optimisation/show_optimized_results.csv"),
     ]:
         st.subheader(label)
         if path.exists():
