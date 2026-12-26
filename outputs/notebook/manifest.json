@@ -1,0 +1,428 @@
+[
+  {
+    "cell": 2,
+    "output": 0,
+    "files": [
+      "outputs/notebook/cell_002_dataset_shape_00.txt"
+    ]
+  },
+  {
+    "cell": 3,
+    "output": 0,
+    "files": [
+      "outputs/notebook/cell_003_column_types_00.txt"
+    ]
+  },
+  {
+    "cell": 4,
+    "output": 0,
+    "files": [
+      "outputs/notebook/cell_004_column_names_00.txt"
+    ]
+  },
+  {
+    "cell": 5,
+    "output": 0,
+    "files": [
+      "outputs/notebook/cell_005_numeric_summary_00.html",
+      "outputs/notebook/cell_005_numeric_summary_00.txt"
+    ]
+  },
+  {
+    "cell": 6,
+    "output": 0,
+    "files": [
+      "outputs/notebook/cell_006_categorical_frequencies_00.txt"
+    ]
+  },
+  {
+    "cell": 7,
+    "output": 0,
+    "files": [
+      "outputs/notebook/cell_007_total_charges_type_00.txt"
+    ]
+  },
+  {
+    "cell": 8,
+    "output": 0,
+    "files": [
+      "outputs/notebook/cell_008_missing_values_00.txt"
+    ]
+  },
+  {
+    "cell": 9,
+    "output": 0,
+    "files": [
+      "outputs/notebook/cell_009_missing_total_charges_00.html",
+      "outputs/notebook/cell_009_missing_total_charges_00.txt"
+    ]
+  },
+  {
+    "cell": 12,
+    "output": 0,
+    "files": [
+      "outputs/notebook/cell_012_service_features_00.html",
+      "outputs/notebook/cell_012_service_features_00.txt"
+    ]
+  },
+  {
+    "cell": 13,
+    "output": 0,
+    "files": [
+      "outputs/notebook/cell_013_tenure_features_00.html",
+      "outputs/notebook/cell_013_tenure_features_00.txt"
+    ]
+  },
+  {
+    "cell": 14,
+    "output": 0,
+    "files": [
+      "outputs/notebook/cell_014_charge_boxplots_00.txt"
+    ]
+  },
+  {
+    "cell": 14,
+    "output": 1,
+    "files": [
+      "outputs/notebook/cell_014_charge_boxplots_01.png",
+      "outputs/notebook/cell_014_charge_boxplots_01.txt"
+    ]
+  },
+  {
+    "cell": 14,
+    "output": 2,
+    "files": [
+      "outputs/notebook/cell_014_charge_boxplots_02.txt"
+    ]
+  },
+  {
+    "cell": 14,
+    "output": 3,
+    "files": [
+      "outputs/notebook/cell_014_charge_boxplots_03.png",
+      "outputs/notebook/cell_014_charge_boxplots_03.txt"
+    ]
+  },
+  {
+    "cell": 14,
+    "output": 4,
+    "files": [
+      "outputs/notebook/cell_014_charge_boxplots_04.txt"
+    ]
+  },
+  {
+    "cell": 14,
+    "output": 5,
+    "files": [
+      "outputs/notebook/cell_014_charge_boxplots_05.png",
+      "outputs/notebook/cell_014_charge_boxplots_05.txt"
+    ]
+  },
+  {
+    "cell": 18,
+    "output": 0,
+    "files": [
+      "outputs/notebook/cell_018_scaled_features_00.html",
+      "outputs/notebook/cell_018_scaled_features_00.txt"
+    ]
+  },
+  {
+    "cell": 20,
+    "output": 0,
+    "files": [
+      "outputs/notebook/cell_020_clustering_features_00.html",
+      "outputs/notebook/cell_020_clustering_features_00.txt"
+    ]
+  },
+  {
+    "cell": 22,
+    "output": 0,
+    "files": [
+      "outputs/notebook/cell_022_elbow_00.png",
+      "outputs/notebook/cell_022_elbow_00.txt"
+    ]
+  },
+  {
+    "cell": 23,
+    "output": 0,
+    "files": [
+      "outputs/notebook/cell_023_silhouette_by_k_00.png",
+      "outputs/notebook/cell_023_silhouette_by_k_00.txt"
+    ]
+  },
+  {
+    "cell": 24,
+    "output": 0,
+    "files": [
+      "outputs/notebook/cell_024_kmeans_scores_00.html",
+      "outputs/notebook/cell_024_kmeans_scores_00.txt"
+    ]
+  },
+  {
+    "cell": 25,
+    "output": 0,
+    "files": [
+      "outputs/notebook/cell_025_agglomerative_scores_00.txt"
+    ]
+  },
+  {
+    "cell": 26,
+    "output": 0,
+    "files": [
+      "outputs/notebook/cell_026_dbscan_scores_00.html",
+      "outputs/notebook/cell_026_dbscan_scores_00.txt"
+    ]
+  },
+  {
+    "cell": 29,
+    "output": 0,
+    "files": [
+      "outputs/notebook/cell_029_cluster_counts_00.txt"
+    ]
+  },
+  {
+    "cell": 30,
+    "output": 0,
+    "files": [
+      "outputs/notebook/cell_030_cluster_means_00.html",
+      "outputs/notebook/cell_030_cluster_means_00.txt"
+    ]
+  },
+  {
+    "cell": 31,
+    "output": 0,
+    "files": [
+      "outputs/notebook/cell_031_cluster_contract_percent_00.html",
+      "outputs/notebook/cell_031_cluster_contract_percent_00.txt"
+    ]
+  },
+  {
+    "cell": 32,
+    "output": 0,
+    "files": [
+      "outputs/notebook/cell_032_cluster_internet_percent_00.html",
+      "outputs/notebook/cell_032_cluster_internet_percent_00.txt"
+    ]
+  },
+  {
+    "cell": 33,
+    "output": 0,
+    "files": [
+      "outputs/notebook/cell_033_kmeans_pca_00.png",
+      "outputs/notebook/cell_033_kmeans_pca_00.txt"
+    ]
+  },
+  {
+    "cell": 34,
+    "output": 0,
+    "files": [
+      "outputs/notebook/cell_034_cluster_counts_00.txt"
+    ]
+  },
+  {
+    "cell": 35,
+    "output": 0,
+    "files": [
+      "outputs/notebook/cell_035_cluster_percent_00.txt"
+    ]
+  },
+  {
+    "cell": 36,
+    "output": 0,
+    "files": [
+      "outputs/notebook/cell_036_clustered_customers_00.html",
+      "outputs/notebook/cell_036_clustered_customers_00.txt"
+    ]
+  },
+  {
+    "cell": 38,
+    "output": 0,
+    "files": [
+      "outputs/notebook/cell_038_churn_distribution_00.txt"
+    ]
+  },
+  {
+    "cell": 40,
+    "output": 0,
+    "files": [
+      "outputs/notebook/cell_040_feature_types_00.txt"
+    ]
+  },
+  {
+    "cell": 46,
+    "output": 0,
+    "files": [
+      "outputs/notebook/cell_046_logistic_predictions_00.txt"
+    ]
+  },
+  {
+    "cell": 61,
+    "output": 0,
+    "files": [
+      "outputs/notebook/cell_061_svm_training_00.txt"
+    ]
+  },
+  {
+    "cell": 69,
+    "output": 0,
+    "files": [
+      "outputs/notebook/cell_069_baseline_model_scores_00.html",
+      "outputs/notebook/cell_069_baseline_model_scores_00.txt"
+    ]
+  },
+  {
+    "cell": 70,
+    "output": 0,
+    "files": [
+      "outputs/notebook/cell_070_baseline_confusion_matrices_00.png",
+      "outputs/notebook/cell_070_baseline_confusion_matrices_00.txt"
+    ]
+  },
+  {
+    "cell": 72,
+    "output": 0,
+    "files": [
+      "outputs/notebook/cell_072_cluster_feature_type_00.txt"
+    ]
+  },
+  {
+    "cell": 74,
+    "output": 0,
+    "files": [
+      "outputs/notebook/cell_074_cluster_feature_types_00.txt"
+    ]
+  },
+  {
+    "cell": 79,
+    "output": 0,
+    "files": [
+      "outputs/notebook/cell_079_cluster_logistic_predictions_00.txt"
+    ]
+  },
+  {
+    "cell": 92,
+    "output": 0,
+    "files": [
+      "outputs/notebook/cell_092_cluster_svm_training_00.txt"
+    ]
+  },
+  {
+    "cell": 100,
+    "output": 0,
+    "files": [
+      "outputs/notebook/cell_100_baseline_model_scores_00.html",
+      "outputs/notebook/cell_100_baseline_model_scores_00.txt"
+    ]
+  },
+  {
+    "cell": 101,
+    "output": 0,
+    "files": [
+      "outputs/notebook/cell_101_cluster_model_scores_00.html",
+      "outputs/notebook/cell_101_cluster_model_scores_00.txt"
+    ]
+  },
+  {
+    "cell": 102,
+    "output": 0,
+    "files": [
+      "outputs/notebook/cell_102_cluster_confusion_matrices_00.png",
+      "outputs/notebook/cell_102_cluster_confusion_matrices_00.txt"
+    ]
+  },
+  {
+    "cell": 110,
+    "output": 0,
+    "files": [
+      "outputs/notebook/cell_110_random_forest_search_00.txt"
+    ]
+  },
+  {
+    "cell": 110,
+    "output": 1,
+    "files": [
+      "outputs/notebook/cell_110_random_forest_search_01.txt"
+    ]
+  },
+  {
+    "cell": 110,
+    "output": 2,
+    "files": [
+      "outputs/notebook/cell_110_random_forest_search_02.html",
+      "outputs/notebook/cell_110_random_forest_search_02.txt"
+    ]
+  },
+  {
+    "cell": 111,
+    "output": 0,
+    "files": [
+      "outputs/notebook/cell_111_random_forest_best_params_00.txt"
+    ]
+  },
+  {
+    "cell": 117,
+    "output": 0,
+    "files": [
+      "outputs/notebook/cell_117_svm_search_00.txt"
+    ]
+  },
+  {
+    "cell": 117,
+    "output": 1,
+    "files": [
+      "outputs/notebook/cell_117_svm_search_01.txt"
+    ]
+  },
+  {
+    "cell": 118,
+    "output": 0,
+    "files": [
+      "outputs/notebook/cell_118_svm_best_params_00.txt"
+    ]
+  },
+  {
+    "cell": 125,
+    "output": 0,
+    "files": [
+      "outputs/notebook/cell_125_logistic_search_00.txt"
+    ]
+  },
+  {
+    "cell": 125,
+    "output": 1,
+    "files": [
+      "outputs/notebook/cell_125_logistic_search_01.txt"
+    ]
+  },
+  {
+    "cell": 125,
+    "output": 2,
+    "files": [
+      "outputs/notebook/cell_125_logistic_search_02.html",
+      "outputs/notebook/cell_125_logistic_search_02.txt"
+    ]
+  },
+  {
+    "cell": 126,
+    "output": 0,
+    "files": [
+      "outputs/notebook/cell_126_logistic_best_params_00.txt"
+    ]
+  },
+  {
+    "cell": 129,
+    "output": 0,
+    "files": [
+      "outputs/notebook/cell_129_baseline_model_scores_00.html",
+      "outputs/notebook/cell_129_baseline_model_scores_00.txt"
+    ]
+  },
+  {
+    "cell": 130,
+    "output": 0,
+    "files": [
+      "outputs/notebook/cell_130_optimized_model_scores_00.html",
+      "outputs/notebook/cell_130_optimized_model_scores_00.txt"
+    ]
+  }
+]
