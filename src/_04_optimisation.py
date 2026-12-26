@@ -1,5 +1,7 @@
 """Code from notebook 04, in cell order."""
 from src import _03_modeling as modeling
+import joblib
+from src._01_preprocessing import ROOT
 import pandas as pd
 from sklearn.pipeline import Pipeline
 from sklearn.linear_model import LogisticRegression
@@ -105,6 +107,21 @@ def show_baseline_results():
 def show_optimized_results():
     return results_df_optimize
 
+def save_best_model():
+    best_row = results_df_optimize.loc[results_df_optimize["F1-score"].idxmax()]
+    fitted_models = {
+        "Random Forest": best_rf,
+        "SVM": best_svm,
+        "Logistic Regression": best_logreg,
+    }
+    best_model = fitted_models[best_row["Model"]]
+    model_path = ROOT / "model" / "best_model.joblib"
+    model_path.parent.mkdir(parents=True, exist_ok=True)
+    joblib.dump(best_model, model_path)
+    print(f"Saved {best_row['Model']} with F1-score {best_row['F1-score']:.2f}% to {model_path}")
+    return model_path
+
+
 def setup_optimisation():
     global X2_test, X2_train, X_test, X_train, preprocessor, results_df, svm_pipeline, y2_test, y2_train, y_test, y_train
     X2_test = modeling.X2_test
@@ -147,3 +164,4 @@ def optimize_churn_models():
     score_optimized_logistic()
     show_baseline_results()
     show_optimized_results()
+    save_best_model()
