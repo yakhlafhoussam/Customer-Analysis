@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.env
+outputs/runs/*
+!outputs/runs/.gitkeep
+data/processed/clustered_data.csv
+model/*
+!model/.gitkeep
+!model/README.md

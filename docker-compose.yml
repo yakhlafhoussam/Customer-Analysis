@@ -1,0 +1,26 @@
+services:
+  dashboard:
+    build:
+      context: .
+      target: dashboard
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/opt/customer-analysis/data:ro
+      - ./outputs:/opt/customer-analysis/outputs:ro
+    restart: unless-stopped
+  airflow:
+    build:
+      context: .
+      target: airflow
+    user: "${HOST_UID:-1000}:0"
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/opt/customer-analysis/data
+      - ./outputs:/opt/customer-analysis/outputs
+      - ./model:/opt/customer-analysis/model
+      - airflow_home:/opt/airflow
+    restart: unless-stopped
+volumes:
+  airflow_home:
