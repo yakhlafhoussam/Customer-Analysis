@@ -39,7 +39,7 @@ source .venv/bin/activate
 python -m pip install -r requirements-airflow.txt
 ```
 
-For the dashboard and notebooks without Airflow, install `requirements.txt` instead.
+For the dashboard and pipeline libraries without Airflow, install `requirements.txt` instead. Notebook tools can be installed separately with `python -m pip install -r requirements-notebook.txt`. Keeping notebook tools separate avoids adding them to the container images.
 
 ## Optional execution
 
