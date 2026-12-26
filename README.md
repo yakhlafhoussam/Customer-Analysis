@@ -31,17 +31,13 @@ The notebook chose Logistic Regression for continued analysis. The pipeline keep
 
 ## Local environment
 
-Use Python 3.12 or 3.13. A local virtual environment has been created in `.venv`. Install dependencies when the package index is reachable.
+Use Python 3.12 or 3.13. The project uses a single requirements file for all components.
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -c constraints/airflow-3.13.txt -r requirements-airflow.txt
+python -m pip install -r requirements.txt
 ```
-
-The example uses Python 3.13. For Python 3.12, use `constraints/airflow-3.12.txt`. The constraints are the Airflow 3.1.0 release files.
-
-For the dashboard and pipeline libraries without Airflow, install `requirements.txt` instead. Notebook tools can be installed separately with `python -m pip install -r requirements-notebook.txt`. Keeping notebook tools separate avoids adding them to the container images.
 
 ## Optional execution
 

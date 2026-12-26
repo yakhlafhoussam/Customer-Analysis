@@ -40,7 +40,7 @@ elif section == "Model comparison":
             st.dataframe(pd.read_csv(path), use_container_width=True)
         else:
             st.info("No pipeline output saved for this view.")
-    saved = PROJECT_ROOT / "outputs/notebook/cell_130_optimized_model_scores_00.txt"
+    saved = PROJECT_ROOT / "outputs/notebook/cell_130_optimized_model_scores_00.md"
     if saved.exists():
         st.subheader("Saved notebook tuning results")
         st.code(saved.read_text())

@@ -22,10 +22,10 @@ def load_customers(path=RAW_DATA):
 
 
 def describe_customers(frame, output):
-    save_text(f"Dataset shape: {frame.shape}\n{frame.dtypes}", output / "column_types.txt")
+    save_text(f"Dataset shape: {frame.shape}\n{frame.dtypes}", output / "column_types.md")
     save_table(frame.describe(include="all").T, output / "summary.csv", index=True)
     save_table(frame.isna().sum().rename("missing"), output / "missing_values.csv", index=True)
-    save_text(frame.duplicated().sum(), output / "duplicate_count.txt")
+    save_text(frame.duplicated().sum(), output / "duplicate_count.md")
     for column in CATEGORICAL:
         save_table(frame[column].value_counts(dropna=False).rename("count"),
                    output / f"frequency_{column}.csv", index=True)
