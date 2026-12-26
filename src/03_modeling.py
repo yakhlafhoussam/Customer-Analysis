@@ -293,10 +293,13 @@ def show_cluster_scores():
 def plot_cluster_confusion_matrices():
     return plot_all_confusion_matrices(models)
 
-def train_churn_models():
-    """Run this notebook stage in the shared session."""
+def setup_modeling():
     global df_clean
     df_clean = import_module('src.01_preprocessing').df_clean
+
+def train_churn_models():
+    """Run this notebook stage in the shared session."""
+    setup_modeling()
     prepare_baseline_features()
     show_churn_distribution()
     split_baseline_data()

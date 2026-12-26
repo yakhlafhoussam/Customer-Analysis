@@ -105,8 +105,7 @@ def show_baseline_results():
 def show_optimized_results():
     return results_df_optimize
 
-def optimize_churn_models():
-    """Run this notebook stage in the shared session."""
+def setup_optimisation():
     global X2_test, X2_train, X_test, X_train, preprocessor, results_df, svm_pipeline, y2_test, y2_train, y_test, y_train
     X2_test = import_module('src.03_modeling').X2_test
     X2_train = import_module('src.03_modeling').X2_train
@@ -119,6 +118,10 @@ def optimize_churn_models():
     y2_train = import_module('src.03_modeling').y2_train
     y_test = import_module('src.03_modeling').y_test
     y_train = import_module('src.03_modeling').y_train
+
+def optimize_churn_models():
+    """Run this notebook stage in the shared session."""
+    setup_optimisation()
     initialize_tuning_results()
     configure_cross_validation()
     build_forest_search_pipeline()

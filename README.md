@@ -27,7 +27,7 @@ Each file in `src/` corresponds to one notebook. Each code cell has a descriptiv
 
 The stages share notebook variables through a common session. The DAG calls all four stages in one task so those variables remain available. Start with preparation and follow the notebook order when calling stages directly.
 
-The notebooks preserve the historical cell order, code and outputs. They depend on variables and imports from earlier stages. The CSV paths were updated for the new layout. Historical notebook results were extracted without rerunning cells. The manifest in `outputs/notebook/manifest.json` maps original zero-based cell numbers to the saved files. Large search logs are retained as text.
+The notebooks call the matching functions in `src/` in cell order. Run the stages in order in the same kernel because later stages use variables from earlier stages. Saved outputs are from the original notebook execution. The manifest in `outputs/notebook/manifest.json` maps original zero-based cell numbers to the saved files. Large search logs are retained as text.
 
 The notebook chose Logistic Regression for continued analysis. The notebook functions retain the fitted models in the shared session. The cluster-feature comparison is exploratory because clustering is fitted on the full dataset, including the test portion.
 

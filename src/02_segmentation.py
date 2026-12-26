@@ -134,11 +134,14 @@ def calculate_cluster_percentages():
 def preview_clustered_data():
     return df_clean.head(10)
 
-def segment_customers():
-    """Run this notebook stage in the shared session."""
+def setup_segmentation():
     global X_scaled, df_clean
     X_scaled = import_module('src.01_preprocessing').X_scaled
     df_clean = import_module('src.01_preprocessing').df_clean
+
+def segment_customers():
+    """Run this notebook stage in the shared session."""
+    setup_segmentation()
     remove_clustering_targets()
     compare_kmeans()
     plot_elbow()
