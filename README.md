@@ -18,18 +18,18 @@ Customer preparation, segmentation and churn modeling, organized into four stage
 
 ## Pipeline
 
-1. `src.preprocessing.preprocess_customers` explores and cleans the data, creates features and saves plots.
-2. `src.segmentation.segment_customers` compares clustering methods, assigns three K-Means segments and saves profiles and plots.
-3. `src.modeling.train_churn_models` compares five classifiers with and without the cluster feature and saves baseline pipelines.
-4. `src.tuning.optimize_churn_models` tunes Random Forest, SVM and Logistic Regression on the baseline features.
+1. `src/01_preprocessing.py · preprocess_customers` explores and cleans the data, creates features and displays plots.
+2. `src/02_segmentation.py · segment_customers` compares clustering methods, assigns three K-Means segments and displays profiles and plots.
+3. `src/03_modeling.py · train_churn_models` compares five classifiers with and without the cluster feature.
+4. `src/04_optimisation.py · optimize_churn_models` tunes Random Forest, SVM and Logistic Regression on the baseline features.
 
-Each file in `src/` corresponds to one notebook. Each code cell has a function named after its original cell number. The last function in each module calls its cell functions in order.
+Each file in `src/` corresponds to one notebook. Each code cell has a descriptive function name, such as `load_data`. The last function in each module calls its cell functions in order.
 
 The stages share notebook variables through a common session. The DAG calls all four stages in one task so those variables remain available. Start with preparation and follow the notebook order when calling stages directly.
 
 The notebooks preserve the historical cell order, code and outputs. They depend on variables and imports from earlier stages. The CSV paths were updated for the new layout. Historical notebook results were extracted without rerunning cells. The manifest in `outputs/notebook/manifest.json` maps original zero-based cell numbers to the saved files. Large search logs are retained as text.
 
-The notebook chose Logistic Regression for continued analysis. The pipeline keeps all baseline comparison models and tuned models. The cluster-feature comparison is exploratory because clustering is fitted on the full dataset, including the test portion.
+The notebook chose Logistic Regression for continued analysis. The notebook functions retain the fitted models in the shared session. The cluster-feature comparison is exploratory because clustering is fitted on the full dataset, including the test portion.
 
 ## Local environment
 
