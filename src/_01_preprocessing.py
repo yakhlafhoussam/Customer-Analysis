@@ -1,6 +1,7 @@
 """Code from notebook 01, in cell order."""
 from pathlib import Path
 import os
+import joblib
 import pandas as pd
 import matplotlib.pyplot as plt
 from sklearn.preprocessing import StandardScaler
@@ -24,6 +25,19 @@ def save_table(value, directory, name):
 def save_plot(directory, name):
     directory.mkdir(parents=True, exist_ok=True)
     plt.gcf().savefig(directory / f"{name}.png", dpi=150, bbox_inches="tight")
+
+
+
+STATE_DIR = ROOT / "outputs" / "runs" / "state"
+
+
+def save_stage_state(stage, values):
+    STATE_DIR.mkdir(parents=True, exist_ok=True)
+    joblib.dump(values, STATE_DIR / f"{stage}.joblib")
+
+
+def load_stage_state(stage):
+    return joblib.load(STATE_DIR / f"{stage}.joblib")
 
 
 def load_data():
@@ -113,7 +127,7 @@ def scale_features():
     X_scaled[num_scale] = scaler.fit_transform(X_scaled[num_scale])
     return save_table(X_scaled.head(10), OUTPUT_DIR, "scale_features")
 
-def preprocess_customers():
+def preprocess_customers(persist_state=False):
     """Run this notebook stage in the shared session."""
     load_data()
     show_column_types()
@@ -131,3 +145,5 @@ def preprocess_customers():
     encode_contract()
     encode_categories()
     scale_features()
+    if persist_state:
+        save_stage_state("preprocessing", {"X_scaled": X_scaled, "df_clean": df_clean})

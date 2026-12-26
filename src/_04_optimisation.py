@@ -1,5 +1,5 @@
 """Code from notebook 04, in cell order."""
-from src._01_preprocessing import ROOT, save_table
+from src._01_preprocessing import ROOT, save_table, load_stage_state
 from src import _03_modeling as modeling
 import joblib
 import pandas as pd
@@ -142,8 +142,10 @@ def setup_optimisation():
     y_test = modeling.y_test
     y_train = modeling.y_train
 
-def optimize_churn_models():
+def optimize_churn_models(persist_state=False):
     """Run this notebook stage in the shared session."""
+    if persist_state:
+        vars(modeling).update(load_stage_state("modeling"))
     setup_optimisation()
     initialize_tuning_results()
     configure_cross_validation()

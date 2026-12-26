@@ -1,5 +1,5 @@
 """Code from notebook 02, in cell order."""
-from src._01_preprocessing import ROOT, save_table, save_plot
+from src._01_preprocessing import ROOT, save_table, save_plot, save_stage_state, load_stage_state
 from src import _01_preprocessing as preprocessing
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -146,8 +146,10 @@ def setup_segmentation():
     X_scaled = preprocessing.X_scaled
     df_clean = preprocessing.df_clean
 
-def segment_customers():
+def segment_customers(persist_state=False):
     """Run this notebook stage in the shared session."""
+    if persist_state:
+        vars(preprocessing).update(load_stage_state("preprocessing"))
     setup_segmentation()
     remove_clustering_targets()
     compare_kmeans()
@@ -165,3 +167,5 @@ def segment_customers():
     count_clusters()
     calculate_cluster_percentages()
     preview_clustered_data()
+    if persist_state:
+        save_stage_state("segmentation", {"df_clean": df_clean})

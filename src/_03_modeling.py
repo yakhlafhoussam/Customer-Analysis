@@ -1,5 +1,5 @@
 """Code from notebook 03, in cell order."""
-from src._01_preprocessing import ROOT, save_table, save_plot
+from src._01_preprocessing import ROOT, save_table, save_plot, save_stage_state, load_stage_state
 from src import _01_preprocessing as preprocessing
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -312,8 +312,10 @@ def setup_modeling():
     global df_clean
     df_clean = preprocessing.df_clean
 
-def train_churn_models():
+def train_churn_models(persist_state=False):
     """Run this notebook stage in the shared session."""
+    if persist_state:
+        vars(preprocessing).update(load_stage_state("segmentation"))
     setup_modeling()
     prepare_baseline_features()
     show_churn_distribution()
@@ -378,3 +380,12 @@ def train_churn_models():
     show_baseline_comparison()
     show_cluster_scores()
     plot_cluster_confusion_matrices()
+    if persist_state:
+        save_stage_state("modeling", {
+            "X2_test": X2_test, "X2_train": X2_train,
+            "X_test": X_test, "X_train": X_train,
+            "y2_test": y2_test, "y2_train": y2_train,
+            "y_test": y_test, "y_train": y_train,
+            "preprocessor": preprocessor, "results_df": results_df,
+            "svm_pipeline": svm_pipeline,
+        })

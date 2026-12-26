@@ -26,7 +26,7 @@ Customer preparation, segmentation and churn modeling, organized into four stage
 
 Each file in `src/` corresponds to one notebook. Each code cell has a descriptive function name, such as `load_data`. The last function in each module calls its cell functions in order.
 
-The stages share notebook variables through a common session. The DAG calls all four stages in one task so those variables remain available. Start with preparation and follow the notebook order when calling stages directly.
+The stages share notebook variables through a common session. The DAG calls the four stage functions directly in separate tasks. It saves the required state under `outputs/runs/state/` for the next task. Workers need access to the same output directory. Start with preparation and follow the notebook order when calling stages directly.
 
 The notebooks call the matching functions in `src/` in cell order. Run the stages in order in the same kernel because later stages use variables from earlier stages. Saved outputs are from the original notebook execution. The manifest in `outputs/notebook/manifest.json` maps original zero-based cell numbers to the saved files. Large search logs are retained as text.
 
