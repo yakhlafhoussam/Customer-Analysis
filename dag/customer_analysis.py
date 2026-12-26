@@ -25,19 +25,23 @@ with DAG(
     description="Run the four customer analysis notebooks in order",
 ) as dag:
     prepare = PythonOperator(
-        task_id="preprocess_customers", python_callable=preprocess_customers,
+        task_id="preprocess_customers",
+        python_callable=preprocess_customers,
         op_kwargs={"persist_state": True}, do_xcom_push=False,
     )
     segment = PythonOperator(
-        task_id="segment_customers", python_callable=segment_customers,
+        task_id="segment_customers",
+        python_callable=segment_customers,
         op_kwargs={"persist_state": True}, do_xcom_push=False,
     )
     train = PythonOperator(
-        task_id="train_churn_models", python_callable=train_churn_models,
+        task_id="train_churn_models",
+        python_callable=train_churn_models,
         op_kwargs={"persist_state": True}, do_xcom_push=False,
     )
     tune = PythonOperator(
-        task_id="optimize_churn_models", python_callable=optimize_churn_models,
+        task_id="optimize_churn_models",
+        python_callable=optimize_churn_models,
         op_kwargs={"persist_state": True}, do_xcom_push=False,
     )
     prepare >> segment >> train >> tune

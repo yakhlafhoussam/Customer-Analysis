@@ -7,6 +7,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import precision_score, recall_score, f1_score, roc_auc_score, make_scorer
 from sklearn.ensemble import RandomForestClassifier
+from sklearn.svm import SVC
 from sklearn.model_selection import StratifiedKFold, GridSearchCV
 
 OUTPUT_DIR = ROOT / "outputs" / "04_optimisation"
@@ -53,16 +54,21 @@ def score_optimized_forest():
     results_df_optimize.loc[len(results_df_optimize)] = ['Random Forest', precision_score(y_test, y_pred_rf_opt, pos_label='Yes') * 100, recall_score(y_test, y_pred_rf_opt, pos_label='Yes') * 100, f1_score(y_test, y_pred_rf_opt, pos_label='Yes') * 100, roc_auc_score((y_test == 'Yes').astype(int), y_proba_rf_opt) * 100]
     save_table(results_df_optimize, OUTPUT_DIR, "score_optimized_forest")
 
+def build_svm_search_pipeline():
+    global svm_pipeline
+    svm_pipeline = Pipeline([("preprocessor", preprocessor), ("model", SVC(class_weight="balanced", probability=True, random_state=42))])
+
+
 def configure_svm_grid():
     global param_grid_svm
-    param_grid_svm = {'model__C': [0.1, 1, 10, 100], 'model__gamma': ['scale', 'auto', 0.01, 0.1, 1], 'model__kernel': ['linear', 'poly', 'rbf', 'sigmoid', 'precomputed']}
+    param_grid_svm = {'model__C': [0.1, 1, 10, 100], 'model__gamma': ['scale', 'auto', 0.01, 0.1, 1], 'model__kernel': ['linear', 'poly', 'rbf', 'sigmoid']}
 
 def build_svm_grid_search():
     global grid_svm
     grid_svm = GridSearchCV(estimator=svm_pipeline, param_grid=param_grid_svm, cv=cv, scoring=f1_yes, n_jobs=-1, verbose=1)
 
 def run_svm_grid_search():
-    return grid_svm.fit(X2_train, y2_train)
+    return grid_svm.fit(X_train, y_train)
 
 def show_svm_best_params():
     print('Best parameters:')
@@ -71,11 +77,11 @@ def show_svm_best_params():
 def predict_optimized_svm():
     global best_svm, y_pred_svm_opt, y_proba_svm_opt
     best_svm = grid_svm.best_estimator_
-    y_pred_svm_opt = best_svm.predict(X2_test)
-    y_proba_svm_opt = best_svm.predict_proba(X2_test)[:, 1]
+    y_pred_svm_opt = best_svm.predict(X_test)
+    y_proba_svm_opt = best_svm.predict_proba(X_test)[:, 1]
 
 def score_optimized_svm():
-    results_df_optimize.loc[len(results_df_optimize)] = ['SVM', precision_score(y2_test, y_pred_svm_opt, pos_label='Yes') * 100, recall_score(y2_test, y_pred_svm_opt, pos_label='Yes') * 100, f1_score(y2_test, y_pred_svm_opt, pos_label='Yes') * 100, roc_auc_score((y2_test == 'Yes').astype(int), y_proba_svm_opt) * 100]
+    results_df_optimize.loc[len(results_df_optimize)] = ['SVM', precision_score(y_test, y_pred_svm_opt, pos_label='Yes') * 100, recall_score(y_test, y_pred_svm_opt, pos_label='Yes') * 100, f1_score(y_test, y_pred_svm_opt, pos_label='Yes') * 100, roc_auc_score((y_test == 'Yes').astype(int), y_proba_svm_opt) * 100]
     save_table(results_df_optimize, OUTPUT_DIR, "score_optimized_svm")
 
 def build_logistic_search_pipeline():
@@ -84,7 +90,12 @@ def build_logistic_search_pipeline():
 
 def configure_logistic_grid():
     global param_grid_logreg
-    param_grid_logreg = {'model__C': [0.01, 0.1, 1, 10, 100], 'model__solver': ['lbfgs', 'liblinear', 'newton-cg', 'newton-cholesky', 'sag', 'saga'], 'model__penalty': ['l1', 'l2', 'elasticnet']}
+    param_grid_logreg = [
+        {"model__C": [0.01, 0.1, 1, 10, 100], "model__solver": ["lbfgs", "newton-cg", "newton-cholesky", "sag"], "model__penalty": ["l2"]},
+        {"model__C": [0.01, 0.1, 1, 10, 100], "model__solver": ["liblinear", "saga"], "model__penalty": ["l1", "l2"]},
+        {"model__C": [0.01, 0.1, 1, 10, 100], "model__solver": ["saga"], "model__penalty": ["elasticnet"], "model__l1_ratio": [0.25, 0.5, 0.75]},
+    ]
+
 
 def build_logistic_grid_search():
     global grid_logreg
@@ -157,6 +168,7 @@ def optimize_churn_models(persist_state=False):
     show_forest_best_params()
     predict_optimized_forest()
     score_optimized_forest()
+    build_svm_search_pipeline()
     configure_svm_grid()
     build_svm_grid_search()
     run_svm_grid_search()

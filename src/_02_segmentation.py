@@ -99,6 +99,7 @@ def fit_kmeans():
 
 def assign_clusters():
     df_clean['Cluster'] = kmeans_labels
+    df_clean.to_csv(ROOT / 'data/processed/clustered_data.csv', index=False)
     return save_table(df_clean['Cluster'].value_counts().sort_index(), OUTPUT_DIR, "assign_clusters")
 
 def profile_cluster_means():

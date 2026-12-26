@@ -180,7 +180,7 @@ def prepare_cluster_features():
 
 def split_cluster_data():
     global X2_test, X2_train, y2_test, y2_train
-    X2_train, X2_test, y2_train, y2_test = train_test_split(X2, y2, test_size=0.2, random_state=42, stratify=y)
+    X2_train, X2_test, y2_train, y2_test = train_test_split(X2, y2, test_size=0.2, random_state=42, stratify=y2)
 
 def identify_cluster_features():
     global categorical_features, numeric_features
@@ -217,7 +217,7 @@ def predict_cluster_logistic():
     y2_proba = logistic_pipeline.predict_proba(X2_test)[:, 1]
 
 def score_cluster_logistic():
-    results_df_Cluster.loc[len(results_df_Cluster)] = ['Logistic Regression', precision_score(y2_test, y2_pred, pos_label='Yes') * 100, recall_score(y2_test, y2_pred, pos_label='Yes') * 100, f1_score(y2_test, y2_pred, pos_label='Yes') * 100, roc_auc_score((y2_test == 'Yes').astype(int), y_proba) * 100]
+    results_df_Cluster.loc[len(results_df_Cluster)] = ['Logistic Regression', precision_score(y2_test, y2_pred, pos_label='Yes') * 100, recall_score(y2_test, y2_pred, pos_label='Yes') * 100, f1_score(y2_test, y2_pred, pos_label='Yes') * 100, roc_auc_score((y2_test == 'Yes').astype(int), y2_proba) * 100]
     save_table(results_df_Cluster, OUTPUT_DIR, "score_cluster_logistic")
 
 def record_cluster_logistic():
