@@ -1,5 +1,5 @@
 FROM python:3.12-slim AS base
-ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 MPLBACKEND=Agg CUSTOMER_ANALYSIS_ROOT=/opt/customer-analysis
+ENV PYTHONPATH=/opt/customer-analysis PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 MPLBACKEND=Agg CUSTOMER_ANALYSIS_ROOT=/opt/customer-analysis
 WORKDIR /opt/customer-analysis
 RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 && rm -rf /var/lib/apt/lists/*
 COPY requirements.txt requirements.txt
